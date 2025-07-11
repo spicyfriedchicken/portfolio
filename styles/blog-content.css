@@ -1,0 +1,46 @@
+/* styles/blog-content.css */
+
+/* Make headers extremely large in MDX content */
+.prose.mdx-content h1 {
+    font-size: 1.75rem !important;  /* text-8xl equivalent */
+    line-height: 1.75 !important;
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+    color: #dddddd!important;
+    font-weight: 700 !important;
+  }
+  
+  .prose.mdx-content h2 {
+    font-size: 1.25rem !important;  /* text-7xl equivalent */
+    line-height: 1.25 !important;
+    margin-top: .75rem !important;
+    margin-bottom: .75rem !important;
+    color: #dddddd !important;
+    font-weight: 600 !important;
+  }
+  
+  .prose.mdx-content h3 {
+    font-size: 1rem !important;  /* text-6xl equivalent */
+    line-height: 1 !important;
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+    color: grey3 !important;
+    font-weight: 600 !important;
+  }
+  
+  /* Keep other styles for code blocks, etc.
+  .prose.mdx-content pre {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background-color: #1E1E1E !important;
+    overflow-x: auto;
+  }
+  
+  .prose.mdx-content :not(pre) > code {
+    background-color: #2D2D2D;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.9rem;
+    color: #e3e3e3;
+  } */
