@@ -1,6 +1,6 @@
 // components/WorkExperience.tsx
-import React from 'react';
-import Image from 'next/image';
+import React from "react";
+import Image from "next/image";
 
 interface ResearchExperienceProps {
   companyLogo: string;
@@ -19,13 +19,13 @@ const ResearchExperience: React.FC<ResearchExperienceProps> = ({
   date,
   location,
   description,
-  color
+  color,
 }) => {
   return (
-    <div className=" text-grey rounded-xl p-6">
+    <div className=" text-grey rounded-xl p-6 border">
       <div className="flex flex-row items-start gap-4">
         <div className="w-16 h-16 flex-shrink-0">
-          <Image 
+          <Image
             src={companyLogo}
             alt={`${company} logo`}
             width={60}
@@ -38,11 +38,11 @@ const ResearchExperience: React.FC<ResearchExperienceProps> = ({
             <h4 className="text-base font-medium text-yellow">{title}</h4>
             <span className="text-sm max-md:hidden">{date}</span>
           </div>
-          
+
           <p className="text-sm">{company}</p>
           <p className="text-sm">{location}</p>
           <p className="text-sm md:hidden">{date}</p>
-          
+
           <div className="space-y-2 text-base">
             <p className="text-sm text-grey3 underline">Responsibilities:</p>
             <ul className="list-disc pl-5 space-y-1 text-sm">

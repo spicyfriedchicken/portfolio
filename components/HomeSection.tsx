@@ -34,7 +34,6 @@ const PROFILE_ITEMS: Array<ProfileItem> = [
 
 const skills = [
   "C++",
-  "Go",
   "Python",
   "CUDA",
   "SQL",
@@ -45,13 +44,10 @@ const skills = [
   "Kubernetes",
   "DynamoDB",
   "Redis",
-  "Metal",
-  "OpenGL",
+  "SDL2",
   "ffpmeg",
   "ONNX",
   "TensorRT",
-  "XLA",
-  "MLFlow",
 ];
 
 const HomeSection = () => {
@@ -97,7 +93,7 @@ const HomeSection = () => {
         {/* Profile Section */}
         <div className="flex flex-row max-md:flex-col md:mt-10 mb-5">
           {/* Profile Card */}
-          <div className="flex flex-col md:w-1/3 justify-center">
+          <div className="flex flex-col md:w-1/3 justify-center  md:border md:rounded-xl">
             <section className="flex flex-col justify-center items-center max-md:border-grey py-5">
               {/* Profile Image */}
               <div className="flex justify-center">
@@ -133,7 +129,7 @@ const HomeSection = () => {
                 {/* Social Links */}
                 <div className="flex flex-row items-center justify-center space-x-3 text-grey">
                   <a
-                    href="https://github.com/cheeriosok"
+                    href="https://github.com/spicyfriedchicken"
                     rel="noreferrer"
                     target="_blank"
                   >
@@ -143,7 +139,7 @@ const HomeSection = () => {
                     />
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/ojabreu/"
+                    href="https://www.linkedin.com/in/oja227/"
                     rel="noreferrer"
                     target="_blank"
                   >
@@ -188,9 +184,9 @@ const HomeSection = () => {
           </div>
 
           {/* About Section */}
-          <div className="flex flex-col font-light md:w-2/3 leading-relaxed text-sm space-y-6 text-grey font-mono">
+          <div className="flex flex-col font-light md:w-2/3 leading-relaxed text-sm space-y-6 text-grey font-mono md:pl-6">
             <h2 className="text-5xl font-bold flex max-md:justify-center text-grey3">
-              Hey, I am&nbsp;<span className="text-yellow">Oscar</span>
+              Hey, I am Oscar
             </h2>
             <p className="max-md:justify-center text-">
               I am a systems software engineer focused on multimedia machine
@@ -208,15 +204,9 @@ const HomeSection = () => {
               translate seamlessly into effective software development.
             </p>
             <p className="text-grey">
-              At the present moment,{" "}
-              <a
-                className="underline"
-                href="https://github.com/oscarabreu/Portfolio"
-              >
-                this page is under construction
-              </a>
-              . Soon, it will track my technical tutorials, art and music! Stay
-              tuned for updates!
+              At the present moment, this page is under construction. Soon, it
+              will track my technical tutorials, art and music! Stay tuned for
+              updates!
             </p>
           </div>
         </div>
@@ -225,9 +215,9 @@ const HomeSection = () => {
           Education
         </h3>
         <hr></hr>
-        <div className="space-y-6 my-5">
+        <div className="space-y-6 my-5 ">
           {/*{/*{/* GT Education */}
-          <div className="text-grey rounded-xl p-6  text-xs">
+          <div className="text-grey rounded-xl p-6 border text-xs">
             <div className="flex flex-row items-start gap-4">
               <div className="w-16 h-16 flex-shrink-0">
                 <Image
@@ -247,23 +237,21 @@ const HomeSection = () => {
                 </div>
                 <p className="text-sm text-grey3">M.S, Computer Science</p>
                 <p className="text-sm md:hidden">May 2027</p>
-                <div className="space-y-2">
-                  <p className="font-sm text-grey3 underline text-sm">
-                    Coursework:
-                  </p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
-                    <li className="font-sm">
-                      Advanced Operating Systems, Foundations of Computer
-                      Graphics
-                    </li>
-                  </ul>
-                </div>
               </div>
             </div>
+            <div className="space-y-2 pt-2">
+              <p className="font-sm text-grey3 underline text-sm">
+                Coursework:
+              </p>
+              <ul className="list-disc pl-5 space-y-1 text-sm">
+                <li className="font-sm">
+                  Advanced Operating Systems, Foundations of Computer Graphics
+                </li>
+              </ul>
+            </div>
           </div>
-          {/*<hr className="w-48 h-1 mx-auto my-4 bg-gray-100 border-0 rounded-sm md:my-10"></hr>*/}
           {/* NYU Education */}
-          <div className=" text-grey rounded-xl p-6">
+          <div className=" text-grey rounded-xl p-6 border">
             <div className="flex flex-row items-start gap-4">
               <div className="w-16 h-16 flex-shrink-0">
                 <Image
@@ -287,37 +275,42 @@ const HomeSection = () => {
                   Master of Science, Computer Engineering
                 </p>
                 <p className="text-sm md:hidden">Dec 2024</p>
-                <div className="space-y-2 text-sm">
-                  <p className="font-sm text-grey3 underline">Coursework:</p>
-                  <ul className="list-disc pl-5 space-y-1">
-                    <li>
-                      Discrete Mathematics, Operating Systems, Computer
-                      Networking, Computer Architecture, Internet Architecture
-                      and Protocols, Data Structures & Algorithms
-                    </li>
-                    <li>
-                      Machine Learning, Deep Learning, High Performance Machine
-                      Learning, Signal Processing
-                    </li>
-                  </ul>
-                  <p className="font-medium text-grey3 underline">
-                    Certifications/Awards:
-                  </p>
-                  <ul className="list-disc pl-5 space-y-1">
-                    <li>Bridge to Tandon, Merit Scholarship</li>
-                    <li>Amazon Web Services: Solutions Architect</li>
-                  </ul>
-                  <p className="font-sm text-grey3 underline">Activities:</p>
-                  <ul className="list-disc pl-5 space-y-1">
-                    <li> Society for Hispanic Professional Engineers - NYU </li>
-                    <li> ColorStack NYC </li>
-                  </ul>
-                </div>
               </div>
+            </div>
+            <div className="space-y-2 pt-4 text-sm">
+              <p className="font-sm text-grey3 underline">Coursework:</p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>
+                  Discrete Mathematics, Operating Systems, Computer Networking,
+                  Computer Architecture, Internet Architecture and Protocols,
+                  Data Structures & Algorithms
+                </li>
+                <li>
+                  Machine Learning, Deep Learning, High Performance Machine
+                  Learning, Signal Processing
+                </li>
+              </ul>
+              <p className="font-medium text-grey3 underline">
+                Certifications/Awards:
+              </p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Bridge to Tandon, Merit Scholarship</li>
+                <li className="underline">
+                  {" "}
+                  <a href="https://www.credly.com/badges/07b44dd0-3100-4005-b30f-906f31f6a8d6">
+                    Amazon Web Services: Solutions Architect
+                  </a>
+                </li>
+              </ul>
+              <p className="font-sm text-grey3 underline">Activities:</p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li> Society for Hispanic Professional Engineers - NYU </li>
+                <li> ColorStack NYC </li>
+              </ul>
             </div>
           </div>
           {/*{/*{/* BU Education */}
-          <div className="text-grey rounded-xl p-6  text-xs">
+          <div className="text-grey rounded-xl p-6 border text-xs">
             <div className="flex flex-row items-start gap-4">
               <div className="w-16 h-16 flex-shrink-0">
                 <Image
@@ -338,34 +331,27 @@ const HomeSection = () => {
 
                 <p className="text-sm text-grey3">Binghamton University</p>
                 <p className="text-sm md:hidden">May 2021</p>
-                <div className="space-y-2 text-base">
-                  {/*<p className=" text-grey3 underline text-sm">Research:</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
-                    <li>
-                      Enzymatics and Protein Biochemstry - Innovation
-                      Technologies Complex, Dr. Callahan - (2018-2019)
-                    </li>
-                  </ul>*/}
-                  <p className="font-medium text-grey3 underline text-sm">
-                    Certifications/Awards:
-                  </p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
-                    <li>Dean&apos;s List</li>
-                  </ul>
-                  <p className=" text-grey3 underline text-sm">Activities:</p>
-                  <ul className="list-disc pl-5 space-y-1 text-sm">
-                    <li>
-                      Piano Society of BU: Event Coordinator, Piano Instructor
-                      (2016-2020)
-                    </li>
-                    <li>
-                      Volunteer at Lourdes Hospital - Emergency Room
-                      (2018-2020){" "}
-                    </li>
-                    <li>Big Brother Big Sister - Twin Cities (2018-2020)</li>
-                  </ul>
-                </div>
               </div>
+            </div>
+            <div className="space-y-2 pt-2 text-base">
+              <p className="font-medium text-grey3 underline text-sm">
+                Certifications/Awards:
+              </p>
+              <ul className="list-disc pl-5 space-y-1 text-sm">
+                <li>Dean&apos;s List</li>
+              </ul>
+              <p className=" text-grey3 underline text-sm">Activities:</p>
+              <ul className="list-disc pl-5 space-y-1 text-sm">
+                <li>
+                  Piano Society of BU: Event Coordinator, Piano Instructor
+                  (2016-2020)
+                </li>
+                <li>
+                  Volunteer at Lourdes Hospital - Emergency Room
+                  (2018-2020){" "}
+                </li>
+                <li>Big Brother Big Sister - Twin Cities (2018-2020)</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -432,7 +418,7 @@ const HomeSection = () => {
         </div>
         <hr></hr>
 
-        <div className="flex flex-col items-center my-5">
+        <div className="flex flex-col items-center my-5 border rounded-xl">
           <div className="flex items-center w-full max-w-4xl mx-auto">
             <button
               className="text-yellow hover:text-grey3 transition-colors p-2"
@@ -469,17 +455,17 @@ const HomeSection = () => {
         {/* Blog and Reading List Section */}
         <div className="flex flex-col">
           <div className="flex flex-col md:flex-row mt-5">
-            <h4 className="text-2xl text-start font-mono text-grey3 w-full md:w-1/2">
+            <h4 className="text-2xl text-center font-mono text-grey3 w-full md:w-1/2">
               Recent Blogs
             </h4>
-            <h4 className="text-2xl text-start font-mono text-grey3 w-full md:w-1/2 max-md:hidden">
+            <h4 className="text-2xl text-center font-mono text-grey3 w-full md:w-1/2 max-md:hidden">
               Reading List
             </h4>
           </div>
           <hr></hr>
 
           <div className="flex flex-col md:flex-row text-sm my-5">
-            <div className="flex flex-col h-full justify-between text-center w-full md:w-1/2 rounded-xl p-6 md:mr-3 ">
+            <div className="flex flex-col h-full justify-between text-center w-full md:w-1/2 p-6 md:mr-3 border rounded-xl">
               <FeaturedBlog
                 title="Machine Learning - Understanding ML and Data-Driven Solutions"
                 link="https://www.notion.so/Machine-Learning-Understanding-ML-and-Data-Driven-Soutions-97ae336cecdc472fa439acb51ce31322"
@@ -501,11 +487,11 @@ const HomeSection = () => {
                 tags={["Machine Learning", "C++", "Pytorch"]}
               />
             </div>
-            <h4 className="text-2xl text-start font-mono text-grey3 w-full md:w-1/2 md:hidden pt-5">
+            <h4 className="text-2xl  font-mono text-grey3 w-full md:w-1/2 md:hidden pt-5 text-center">
               Reading List
             </h4>
             <hr className="md:hidden"></hr>
-            <div className="w-full md:w-1/2 md:ml-3 flex flex-col text-center justify-evenly rounded-xl p-6  space-y-6">
+            <div className="w-full md:w-1/2 md:ml-3 flex flex-col justify-evenly p-6 border max-md:text-center rounded-xl max-md:mt-5 space-y-6">
               {ReadingItems.map((item, index) => (
                 <ReadingItem
                   key={index}

@@ -54,10 +54,11 @@ module.exports = {
         grey: "#aaaaaa",
         grey2: "#cccccc",
         grey3: "#eeeeee",
-        yellow: "#EFE5C8",
+
+        yellow: "#fff8dc",
         purple: "#D4B4EE",
         green: "#B4EECB",
-        grey3: "#FFFFFF"
+        grey3: "#FFFFFF",
       },
       maxWidth: {
         100: "100rem",
@@ -102,7 +103,7 @@ module.exports = {
       },
       fontSize: {
         "base-lg": "1.0rem", // or whatever name you prefer
-        "bs": ".925rem"
+        bs: ".925rem",
       },
       screens: {
         "max-sm": { max: "639px" },
