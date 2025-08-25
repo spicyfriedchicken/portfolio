@@ -343,12 +343,12 @@ const HomeSection = () => {
               <p className=" text-grey3 underline text-sm">Activities:</p>
               <ul className="list-disc pl-5 space-y-1 text-sm">
                 <li>
-                  Piano Society of BU: Event Coordinator, Piano Instructor
-                  (2016-2020)
+                  Piano Society of BU: Event Coordinator and Piano Instructor
+                  (2018-2020)
                 </li>
                 <li>
                   Volunteer at Lourdes Hospital - Emergency Room
-                  (2018-2020){" "}
+                  (2019-2020){" "}
                 </li>
                 <li>Big Brother Big Sister - Twin Cities (2018-2020)</li>
               </ul>
@@ -487,7 +487,7 @@ const HomeSection = () => {
                 tags={["Machine Learning", "C++", "Pytorch"]}
               />
             </div>
-            <h4 className="text-2xl  font-mono text-grey3 w-full md:w-1/2 md:hidden pt-5 text-center">
+            <h4 className="text-2xl font-mono text-grey3 w-full md:w-1/2 md:hidden pt-5 text-center">
               Reading List
             </h4>
             <hr className="md:hidden"></hr>
