@@ -1,12 +1,11 @@
 // ProjectPage.tsx
 
-"use client"
+"use client";
 
-import React from 'react';
-import Nav from '@/components/Nav';
-import ProjectItem from '@/components/ProjectItem';
-import { Project } from '@/types';
-
+import React from "react";
+import Nav from "@/components/Nav";
+import ProjectItem from "@/components/ProjectItem";
+import { Project } from "@/types";
 
 interface ProjectPageProps {
   projects: Project[];
@@ -35,15 +34,19 @@ const PROF_ITEMS = [
   { label: "ML/AI" },
   { label: "Graphics" },
   { label: "Systems" },
-  { label: "Web" },
 ];
 
 const ITEMS_PER_PAGE = 5;
 
-const ProjectPage: React.FC<ProjectPageProps> = ({ projects, searchQuery = "", activeTag = "All" }) => {
+const ProjectPage: React.FC<ProjectPageProps> = ({
+  projects,
+  searchQuery = "",
+  activeTag = "All",
+}) => {
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const [filteredProjects, setFilteredProjects] = React.useState<Project[]>(projects);
+  const [filteredProjects, setFilteredProjects] =
+    React.useState<Project[]>(projects);
   const [query, setQuery] = React.useState(searchQuery);
   const [tag, setTag] = React.useState(activeTag);
   const [currentPage, setCurrentPage] = React.useState(1);
@@ -55,17 +58,21 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ projects, searchQuery = "", a
   const filterProjects = (projects: Project[], query: string, tag: string) => {
     try {
       const filtered = projects.filter((project) => {
+        const queryLower = query.toLowerCase();
+
         const matchesSearchQuery =
-          project.title.toLowerCase().includes(query.toLowerCase()) ||
-          project.category.toLowerCase().includes(query.toLowerCase()) ||
-          project.tag.toLowerCase().includes(query.toLowerCase());
-        const matchesTag = tag === "All" || project.tag === tag;
+          project.title.toLowerCase().includes(queryLower) ||
+          project.category.toLowerCase().includes(queryLower) ||
+          project.tag.some((t) => t.toLowerCase().includes(queryLower));
+
+        const matchesTag = tag === "All" || project.tag.includes(tag);
         return matchesSearchQuery && matchesTag;
       });
+
       setFilteredProjects(filtered);
       setCurrentPage(1);
     } catch (err) {
-      setError('Error filtering projects');
+      setError("Error filtering projects");
       console.error(err);
     }
   };
@@ -79,13 +86,16 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ projects, searchQuery = "", a
   };
 
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const currentProjects = filteredProjects.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const currentProjects = filteredProjects.slice(
+    startIndex,
+    startIndex + ITEMS_PER_PAGE,
+  );
 
   if (error) {
     return (
       <div className="text-red-500 text-center py-8">
         {error}
-        <button 
+        <button
           onClick={() => setError(null)}
           className="ml-4 px-4 py-2 bg-gray-800 rounded hover:bg-gray-700"
         >
@@ -98,11 +108,13 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ projects, searchQuery = "", a
   return (
     <section id="home">
       <div className="flex flex-col max-w-4xl m-auto text-grey text-lg">
-      <div className="flex justify-center md:justify-start my-5">
+        <div className="flex justify-center md:justify-start my-5">
           <Nav />
         </div>
-        <h1 className="text-3xl py-5 font-bold max-md:text-center text-yellow">Projects</h1>
-        
+        <h1 className="text-3xl py-5 font-bold max-md:text-center text-yellow">
+          Projects
+        </h1>
+
         {/* Search and Filter Controls */}
         <div className="flex flex-col md:flex-row justify-between">
           <div className="flex flex-col space-y-2 md:w-2/5">
@@ -123,13 +135,20 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ projects, searchQuery = "", a
                 stroke="currentColor"
                 className="absolute right-3 top-2 h-4 w-5 text-grey"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
               </svg>
             </div>
           </div>
-          
+
           <div className="flex flex-col space-y-2 pb-4 md:w-3/5">
-            <h4 className="text-xs text-grey md:text-end max-md:text-center">By category</h4>
+            <h4 className="text-xs text-grey md:text-end max-md:text-center">
+              By category
+            </h4>
             <div className="text-sm flex flex-row justify-center md:justify-end">
               <div className="space-x-2 text-sm max-md:w-full flex flex-row flex-wrap max-md:justify-center">
                 {PROF_ITEMS.map((item, idx) => (
@@ -149,7 +168,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ projects, searchQuery = "", a
             </div>
           </div>
         </div>
-        
+
         <hr />
 
         {/* Project List */}
@@ -160,10 +179,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ projects, searchQuery = "", a
             ))
           ) : currentProjects.length > 0 ? (
             currentProjects.map((project, idx) => (
-              <ProjectItem
-                key={`${project.title}-${idx}`}
-                {...project}
-              />
+              <ProjectItem key={`${project.title}-${idx}`} {...project} />
             ))
           ) : (
             <p className="text-center py-8 text-gray-400">No projects found.</p>
@@ -173,7 +189,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ projects, searchQuery = "", a
         {/* Pagination */}
         <div className="flex justify-between py-4">
           <button
-            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
             className={`block md:inline-block rounded px-3 py-1 ${
               currentPage === 1
@@ -183,13 +199,21 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ projects, searchQuery = "", a
           >
             Previous
           </button>
-          
+
           <span className="text-gray-400">
-            Page {currentPage} of {Math.ceil(filteredProjects.length / ITEMS_PER_PAGE)}
+            Page {currentPage} of{" "}
+            {Math.ceil(filteredProjects.length / ITEMS_PER_PAGE)}
           </span>
-          
+
           <button
-            onClick={() => setCurrentPage(prev => Math.min(prev + 1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE)))}
+            onClick={() =>
+              setCurrentPage((prev) =>
+                Math.min(
+                  prev + 1,
+                  Math.ceil(filteredProjects.length / ITEMS_PER_PAGE),
+                ),
+              )
+            }
             disabled={startIndex + ITEMS_PER_PAGE >= filteredProjects.length}
             className={`block md:inline-block rounded px-3 py-1 ${
               startIndex + ITEMS_PER_PAGE >= filteredProjects.length

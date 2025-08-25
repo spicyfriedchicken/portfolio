@@ -8,14 +8,15 @@ interface NavLinkProps {
   number: string;
 }
 
-
 const NavLink = ({ href, children, number }: NavLinkProps) => {
   const pathname = usePathname();
   const isActive = pathname === href;
 
   return (
     <div className="flex flex-col items-end font-mono">
-      <span className="font-thin font-serif text-xs -mb-1 mr-3.5">{number}</span>
+      <span className="font-thin font-serif text-xs -mb-1 mr-3.5">
+        {number}
+      </span>
       <Link
         href={href}
         className={`px-4 transition-colors duration-200 ${
@@ -42,13 +43,8 @@ const Nav = () => {
     <header className="w-full py-6 flex justify-between md:items-center text-sm">
       <div className="md:flex items-center text-grey3 space-x-3 font-mono">
         <Link href="/">
-          <div className="relative w-20 h-20">
-            <Image
-              src="/heron.svg"
-              alt="Heron Logo"
-              fill
-              className="object-contain scale-x-[-1] -rotate-12"
-            />
+          <div className="relative w-16 h-16">
+            <Image src="/logo.svg" alt="Logo" fill className="object-contain" />
           </div>
         </Link>
       </div>
@@ -61,11 +57,11 @@ const Nav = () => {
           <NavLink href="/projects" number="02">
             Projects
           </NavLink>
-          <NavLink href="/blogs" number="03">
+          {/*<NavLink href="/blogs" number="03">
             Blogs
-          </NavLink>
+          </NavLink>*/}
         </div>
-        <Link 
+        <Link
           href="mailto:oja227@nyu.edu"
           className="bg-[#414141] text-grey3 px-3.5 py-2 hover:bg-[#515151] rounded-md transition-colors duration-200 max-md:hidden"
         >
