@@ -184,10 +184,13 @@ const HomeSection = () => {
           </div>
 
           {/* About Section */}
-          <div className="flex flex-col font-light md:w-2/3 leading-relaxed text-sm space-y-6 text-grey font-mono md:pl-6">
-            <h2 className="text-5xl font-bold flex max-md:justify-center text-grey3">
-              Hey, I am Oscar
-            </h2>
+          <div className="flex flex-col font-light md:w-2/3 leading-relaxed text-sm justify-evenly max-md:space-y-6 text-grey font-mono md:pl-6">
+            <div>
+              <h3 className="text-begin text-2xl font-mono  text-grey3">
+                Intro
+              </h3>
+              <hr></hr>
+            </div>
             <p className="max-md:justify-center text-">
               I am a systems software engineer focused on multimedia machine
               learning systems, and efficient storage/retrieval. I aspire to
@@ -429,7 +432,7 @@ const HomeSection = () => {
               <BsChevronLeft size={24} />
             </button>
 
-            <div className="flex-1 rounded-xl p-6 ">
+            <div className="flex-1 ">
               <ProjectItem
                 title={featuredProject.title}
                 category={featuredProject.category}
@@ -464,8 +467,8 @@ const HomeSection = () => {
           </div>
           <hr></hr>
 
-          <div className="flex flex-col md:flex-row text-sm my-5">
-            <div className="flex flex-col h-full justify-between text-center w-full md:w-1/2 p-6 md:mr-3 border rounded-xl">
+          <div className="flex flex-col md:flex-row text-sm mb-4">
+            <div className="flex flex-col h-full justify-between text-center w-full md:w-1/2 py-6 md:mr-3 space-y-4">
               <FeaturedBlog
                 title="Machine Learning - Understanding ML and Data-Driven Solutions"
                 link="https://www.notion.so/Machine-Learning-Understanding-ML-and-Data-Driven-Soutions-97ae336cecdc472fa439acb51ce31322"
@@ -491,7 +494,7 @@ const HomeSection = () => {
               Reading List
             </h4>
             <hr className="md:hidden"></hr>
-            <div className="w-full md:w-1/2 md:ml-3 flex flex-col justify-evenly p-6 border max-md:text-center rounded-xl max-md:mt-5 space-y-6">
+            <div className="w-full md:w-1/2 md:ml-3 flex flex-col justify-evenly max-md:text-center  max-md:mt-5 space-y-6">
               {ReadingItems.map((item, index) => (
                 <ReadingItem
                   key={index}

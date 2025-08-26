@@ -42,16 +42,15 @@ const ResearchExperience: React.FC<ResearchExperienceProps> = ({
           <p className="text-sm">{company}</p>
           <p className="text-sm">{location}</p>
           <p className="text-sm md:hidden">{date}</p>
-
-          <div className="space-y-2 text-base">
-            <p className="text-sm text-grey3 underline">Responsibilities:</p>
-            <ul className="list-disc pl-5 space-y-1 text-sm">
-              {description.map((desc, idx) => (
-                <li key={idx}>{desc}</li>
-              ))}
-            </ul>
-          </div>
         </div>
+      </div>
+      <div className="space-y-2 text-base pt-2">
+        <p className="text-sm text-grey3 underline">Responsibilities:</p>
+        <ul className="list-disc pl-5 space-y-1 text-sm">
+          {description.map((desc, idx) => (
+            <li key={idx}>{desc}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );
