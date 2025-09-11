@@ -29,6 +29,7 @@ export interface ReadingItem {
   bookAuthor: string;
   description: string;
   bookLink: string;
+  className: string;
 }
 
 export interface EducationItem {

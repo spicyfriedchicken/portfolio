@@ -91,9 +91,9 @@ const HomeSection = () => {
         </div>
 
         {/* Profile Section */}
-        <div className="flex flex-row max-md:flex-col md:mt-10 mb-5">
+        <div className="flex flex-row max-md:flex-col md:mt-10 md:border-l md:border-r md:border-t border-white">
           {/* Profile Card */}
-          <div className="flex flex-col md:w-1/3 justify-center  md:border md:rounded-xl">
+          <div className="flex flex-col md:w-1/3 justify-center border-r max-md:border-l max-md:border-t">
             <section className="flex flex-col justify-center items-center max-md:border-grey py-5">
               {/* Profile Image */}
               <div className="flex justify-center">
@@ -184,43 +184,48 @@ const HomeSection = () => {
           </div>
 
           {/* About Section */}
-          <div className="flex flex-col font-light md:w-2/3 leading-relaxed text-sm justify-evenly max-md:space-y-6 text-grey font-mono md:pl-6">
-            <div>
-              <h3 className="text-begin text-2xl font-mono  text-grey3">
+          <div className="flex flex-col font-light md:w-2/3 leading-relaxed text-sm  text-grey2 font-mono">
+            <div className="max-md:border-l max-md:border-r max-md:border-t">
+              <h3 className="text-begin text-xl  text-background font-bold text-center my-3 max-md:border-l max-md:border-r max-md:border-t bg-grey3">
                 Intro
               </h3>
               <hr></hr>
             </div>
-            <p className="max-md:justify-center text-">
-              I am a systems software engineer focused on multimedia machine
-              learning systems, and efficient storage/retrieval. I aspire to
-              spend the rest of my career working with low-level C++ and ML
-              systems. I am looking to further develop these skills through
-              full-time employment.
-            </p>
-            <p>
-              {" "}
-              Prior to my journey into software engineering through Arduino
-              projects, I worked as a Medical Assistant in healthcare. This
-              experience provided me with a strong foundation in clear
-              communication and collaborative teamwork, skills that I have found
-              translate seamlessly into effective software development.
-            </p>
-            <p className="text-grey">
-              At the present moment, this page is under construction. Soon, it
-              will track my technical tutorials, art and music! Stay tuned for
-              updates!
-            </p>
+            <div className="flex items-center justify-center max-md:border-l max-md:border-r">
+              <div className="flex flex-col font-extralight space-y-2 md:mx-4 leading-relaxed text-sm py-2 max-md:space-y-6 px-3">
+                <p className="max-md:justify-center">
+                  I am a systems software engineer focused on multimedia machine
+                  learning systems, and efficient storage/retrieval. I aspire to
+                  spend the rest of my career working with low-level C++ and ML
+                  systems. I am looking to further develop these skills through
+                  full-time employment.
+                </p>
+                <p>
+                  {" "}
+                  Prior to my journey into software engineering through Arduino
+                  projects, I worked as a Medical Assistant in healthcare. This
+                  experience provided me with a strong foundation in clear
+                  communication and collaborative teamwork, skills that I have
+                  found translate seamlessly into effective software
+                  development.
+                </p>
+                <p>
+                  At the present moment, this page is under construction. Soon,
+                  it will track my technical tutorials, art and music! Stay
+                  tuned for updates!
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-
-        <h3 className="text-begin text-2xl font-mono mt-5 text-grey3">
-          Education
-        </h3>
-        <hr></hr>
-        <div className="space-y-6 my-5 ">
+        <div className="border-t border-l border-r">
+          <h3 className="text-center text-xl my-3 bg-grey3 text-background font-bold">
+            Education
+          </h3>
+        </div>
+        <div className="border">
           {/*{/*{/* GT Education */}
-          <div className="text-grey rounded-xl p-6 border text-xs">
+          <div className="text-grey  p-6 border-b text-xs">
             <div className="flex flex-row items-start gap-4">
               <div className="w-16 h-16 flex-shrink-0">
                 <Image
@@ -238,7 +243,9 @@ const HomeSection = () => {
                   </h4>
                   <span className="text-xs max-md:hidden">May 2027</span>
                 </div>
-                <p className="text-sm text-grey3">M.S, Computer Science</p>
+                <p className="text-sm text-grey3">
+                  Master of Science, Computer Science
+                </p>
                 <p className="text-sm md:hidden">May 2027</p>
               </div>
             </div>
@@ -254,7 +261,7 @@ const HomeSection = () => {
             </div>
           </div>
           {/* NYU Education */}
-          <div className=" text-grey rounded-xl p-6 border">
+          <div className=" text-grey p-6 border-b">
             <div className="flex flex-row items-start gap-4">
               <div className="w-16 h-16 flex-shrink-0">
                 <Image
@@ -262,7 +269,7 @@ const HomeSection = () => {
                   alt="NYU logo"
                   width={60}
                   height={60}
-                  className="object-contain"
+                  className="object-contain "
                 />
               </div>
               <div className="flex-1 space-y-2 text-grey">
@@ -275,7 +282,7 @@ const HomeSection = () => {
 
                 <p className="text-sm text-grey3">
                   {" "}
-                  Master of Science, Computer Engineering
+                  Master of Science, Electrical and Computer Engineering
                 </p>
                 <p className="text-sm md:hidden">Dec 2024</p>
               </div>
@@ -290,7 +297,7 @@ const HomeSection = () => {
                 </li>
                 <li>
                   Machine Learning, Deep Learning, High Performance Machine
-                  Learning, Signal Processing
+                  Learning, Digital Signal Processing
                 </li>
               </ul>
               <p className="font-medium text-grey3 underline">
@@ -313,7 +320,7 @@ const HomeSection = () => {
             </div>
           </div>
           {/*{/*{/* BU Education */}
-          <div className="text-grey rounded-xl p-6 border text-xs">
+          <div className="text-grey p-6 text-xs">
             <div className="flex flex-row items-start gap-4">
               <div className="w-16 h-16 flex-shrink-0">
                 <Image
@@ -360,11 +367,12 @@ const HomeSection = () => {
         </div>
 
         {/* Experience Section */}
-        <h3 className="text-begin text-2xl font-mono mt-5 text-grey3">
-          Experience
-        </h3>
-        <hr></hr>
-        <div className="space-y-6 my-5">
+        <div className="border-l border-r">
+          <h3 className="text-xl font-mono my-3 text-center font-bold bg-grey3 text-background">
+            Experience
+          </h3>
+        </div>
+        <div className="">
           {workList.map((experience, idx) => (
             <WorkExperience
               key={idx}
@@ -378,13 +386,16 @@ const HomeSection = () => {
               color={experience.color}
             />
           ))}
+          <hr></hr>
         </div>
         {/* Research Section */}
-        <h3 className="text-begin text-2xl font-mono mt-5 text-grey3">
-          Research
-        </h3>
+        <div className="border-l border-r">
+          <h3 className="text-xl font-mono my-3 text-center bg-white text-background font-bold">
+            Research
+          </h3>
+        </div>
         <hr></hr>
-        <div className="space-y-6 my-5">
+        <div className="">
           {ResearchList.map((experience, idx) => (
             <ResearchExperience
               key={idx}
@@ -399,7 +410,7 @@ const HomeSection = () => {
           ))}
         </div>
         {/* Skills Section */}
-        <div className="text-begin text-2xl font-mono mt-5 text-grey3">
+        {/*<div className="text-begin text-2xl font-mono mt-5 text-grey3">
           Skills
         </div>
         <hr></hr>
@@ -414,14 +425,15 @@ const HomeSection = () => {
               </p>
             ))}
           </div>
-        </div>
+        </div>*/}
         {/* Projects Section */}
-        <div className="text-begin text-2xl font-mono mt-5 text-grey3">
-          Projects
+        <div className="border-l border-r">
+          <div className="text-xl my-3 font-mono font-bold text-center text-background bg-grey3">
+            Projects
+          </div>
         </div>
-        <hr></hr>
 
-        <div className="flex flex-col items-center my-5 border rounded-xl">
+        <div className="flex flex-col items-center border ">
           <div className="flex items-center w-full max-w-4xl mx-auto">
             <button
               className="text-yellow hover:text-grey3 transition-colors p-2"
@@ -457,44 +469,50 @@ const HomeSection = () => {
 
         {/* Blog and Reading List Section */}
         <div className="flex flex-col">
-          <div className="flex flex-col md:flex-row mt-5">
-            <h4 className="text-2xl text-center font-mono text-grey3 w-full md:w-1/2">
+          <div className="flex flex-col md:flex-row  border-l border-r">
+            <h4 className="text-xl text-center font-mono text-background bg-grey3 w-full my-3 md:border-r md:w-1/2 font-bold md:border-background">
               Recent Blogs
             </h4>
-            <h4 className="text-2xl text-center font-mono text-grey3 w-full md:w-1/2 max-md:hidden">
+            <h4 className="text-xl text-center font-mono text-background bg-grey3 w-full my-3 md:border-l md:w-1/2 max-md:hidden font-bold md:border-background">
               Reading List
             </h4>
           </div>
           <hr></hr>
 
-          <div className="flex flex-col md:flex-row text-sm mb-4">
-            <div className="flex flex-col h-full justify-between text-center w-full md:w-1/2 py-6 md:mr-3 space-y-4">
+          <div className="flex flex-col md:flex-row text-sm md:border-l md:border-r md:border-b md:items-stretch">
+            <div className="flex flex-col w-full md:w-1/2 max-md:border-l border-r md:items-stretch text-center">
               <FeaturedBlog
                 title="Machine Learning - Understanding ML and Data-Driven Solutions"
                 link="https://www.notion.so/Machine-Learning-Understanding-ML-and-Data-Driven-Soutions-97ae336cecdc472fa439acb51ce31322"
                 tags={["Machine Learning", "Python", "Pandas"]}
+                className="flex-1 basis-0 flex flex-col"
               />
               <FeaturedBlog
                 title="Machine Learning - Linear Regression in Depth"
                 link="https://amazing-sunstone-9aa.notion.site/Machine-Learning-Linear-Regression-in-Depth-4c82bea6f259438582dcea81136c3579?pvs=4"
                 tags={["Machine Learning", "Python"]}
+                className="flex-1 basis-0 flex flex-col"
               />
               <FeaturedBlog
                 title="Machine Learning - Optimizations and Gradient Descent"
                 link="https://amazing-sunstone-9aa.notion.site/Machine-Learning-Optimizations-and-Gradient-Descent-f77e5e52496748488deb170345e5cbaa?pvs=4"
                 tags={["Graphics", "C++"]}
+                className="flex-1 basis-0 flex flex-col"
               />
               <FeaturedBlog
                 title="High Performance Machine Learning - Notes"
                 link="https://amazing-sunstone-9aa.notion.site/NYU-High-Performance-Machine-Learning-c62eea8affcf49f68daffad6a073ae6a?pvs=4"
                 tags={["Machine Learning", "C++", "Pytorch"]}
+                className="flex-1 basis-0 flex flex-col border-b-0"
               />
             </div>
-            <h4 className="text-2xl font-mono text-grey3 w-full md:w-1/2 md:hidden pt-5 text-center">
-              Reading List
-            </h4>
-            <hr className="md:hidden"></hr>
-            <div className="w-full md:w-1/2 md:ml-3 flex flex-col justify-evenly max-md:text-center  max-md:mt-5 space-y-6">
+            <div className="max-md:border-l max-md:border-r max-md:border-t">
+              <h4 className="font-bold text-xl font-mono text-background bg-grey3 w-full md:w-1/2 md:hidden my-3 text-center max-md:border-l max-md:border-r max-md:border-t">
+                Reading List
+              </h4>
+            </div>
+            <hr className="md:hidden" />
+            <div className="md:w-1/2 flex flex-col max-md:text-center max-md:border-l max-md:border-r md:justify-between md:items-stretch">
               {ReadingItems.map((item, index) => (
                 <ReadingItem
                   key={index}
@@ -504,6 +522,7 @@ const HomeSection = () => {
                   bookName={item.bookName}
                   bookAuthor={item.bookAuthor}
                   bookLink={item.bookLink}
+                  className="flex py-3 border-b md:last:border-b-0"
                 />
               ))}
             </div>

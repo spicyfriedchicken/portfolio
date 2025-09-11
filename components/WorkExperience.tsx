@@ -24,7 +24,7 @@ const WorkExperience: React.FC<WorkExperienceProps> = ({
   color,
 }) => {
   return (
-    <div className=" text-grey rounded-xl p-6 border">
+    <div className=" text-grey p-6 border-t border-l border-r">
       <div className="flex flex-row items-start gap-4">
         <div className="w-16 h-16 flex-shrink-0">
           <Image

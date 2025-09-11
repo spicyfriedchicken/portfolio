@@ -13,14 +13,16 @@ const NavLink = ({ href, children, number }: NavLinkProps) => {
   const isActive = pathname === href;
 
   return (
-    <div className="flex flex-col items-end font-mono">
-      <span className="font-thin font-serif text-xs -mb-1 mr-3.5">
+    <div className="flex flex-col items-end font-mono border">
+      <span className="font-thin font-serif text-xs -mb-0 pr-3.5 text-white">
         {number}
       </span>
       <Link
         href={href}
         className={`px-4 transition-colors duration-200 ${
-          isActive ? "text-grey3" : "text-grey2 hover:text-grey3"
+          isActive
+            ? "text-background bg-grey2 hover:bg-grey3"
+            : "text-grey2 hover:text-white"
         }`}
       >
         {children}
@@ -50,23 +52,23 @@ const Nav = () => {
       </div>
 
       <div className="flex items-center md:space-x-6">
-        <div className="flex items-end space-x-2 bg-[#151417] rounded-full px-2 pb-2">
+        <div className="flex items-end  bg-background rounded-full px-2 pb-2">
           <NavLink href="/" number="01">
             Home
           </NavLink>
           <NavLink href="/projects" number="02">
             Projects
           </NavLink>
-          {/*<NavLink href="/blogs" number="03">
+          <NavLink href="/blogs" number="03">
             Blogs
-          </NavLink>*/}
+          </NavLink>
         </div>
-        <Link
+        {/*<Link
           href="mailto:oja227@nyu.edu"
-          className="bg-[#414141] text-grey3 px-3.5 py-2 hover:bg-[#515151] rounded-md transition-colors duration-200 max-md:hidden"
+          className=" text-grey3 px-3.5 py-2 hover:bg-[#515151]  transition-colors duration-200 max-md:hidden"
         >
           Lets Talk
-        </Link>
+        </Link>*/}
       </div>
     </header>
   );

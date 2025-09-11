@@ -50,7 +50,7 @@ module.exports = {
         body4: "Roboto",
       },
       colors: {
-        background: "#080808",
+        background: "#000000",
         grey: "#aaaaaa",
         grey2: "#cccccc",
         grey3: "#eeeeee",

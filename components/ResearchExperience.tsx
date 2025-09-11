@@ -22,7 +22,7 @@ const ResearchExperience: React.FC<ResearchExperienceProps> = ({
   color,
 }) => {
   return (
-    <div className=" text-grey rounded-xl p-6 border">
+    <div className=" text-grey p-6 border-l border-r border-b">
       <div className="flex flex-row items-start gap-4">
         <div className="w-16 h-16 flex-shrink-0">
           <Image

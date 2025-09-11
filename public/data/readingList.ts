@@ -2,25 +2,36 @@ import { ReadingItem } from "types";
 
 export const ReadingList: ReadingItem[] = [
   {
-    imageUrl: "/textbook/tour_of_cpp.jpg",
-    description:
-      "A crash-course on the foundations of C++ written by the language author Bjarne Stroustrup.",
+    imageUrl: "/textbook/beej.jpg",
+    description: "",
     notesLink:
-      "https://amazing-sunstone-9aa.notion.site/Designing-Data-Intensive-Applications-af710b91cf964b13b9e891bfa308cb06?pvs=4",
-    bookName: "A Tour of C++",
+      "https://amazing-sunstone-9aa.notion.site/Beej-Networking-Guide-25a69aea53628090b7ffd297f826fb0c?pvs=73",
+    bookName: "Beej's Guide to Network Programming",
     bookAuthor: "Bjarne Stroustrup",
     bookLink:
-      "https://amazing-sunstone-9aa.notion.site/A-Tour-of-C-5c34924b6de34511b8f25970fc972f78?pvs=73",
+      "https://amazing-sunstone-9aa.notion.site/Beej-Networking-Guide-25a69aea53628090b7ffd297f826fb0c?pvs=73",
+    className: "",
+  },
+  {
+    imageUrl: "/textbook/ostep.jpg",
+    description: "",
+    notesLink:
+      "https://amazing-sunstone-9aa.notion.site/OSTEP-1a369aea536280f2b79acc9a0f0d540d?pvs=73",
+    bookName: "Operating Systems: Three Easy Steps",
+    bookAuthor: "Remzi H. Arpaci-Dusseau \& Andrea C. Arpaci-Dusseau ",
+    bookLink:
+      "https://amazing-sunstone-9aa.notion.site/OSTEP-1a369aea536280f2b79acc9a0f0d540d?pvs=73",
+    className: "",
   },
   {
     imageUrl: "/textbook/pmpp.jpg",
-    description:
-      "An introduction to all-things GPU, from parallel programming with CUDA API to GPU architecture",
+    description: "",
     notesLink:
       "https://amazing-sunstone-9aa.notion.site/Learning-GoLang-Jon-Bodner-45074ecc5ab74371a7a00caccfb4d35a?pvs=4",
     bookName: "Programming Massively Parallel Processors",
     bookAuthor: "David Kirk and Wen-mei Hwu",
     bookLink:
       "https://amazing-sunstone-9aa.notion.site/Programming-Massively-Parallel-Processors-1a469aea536280229c2fc3b91b933b12?source=copy_link",
+    className: "",
   },
 ];

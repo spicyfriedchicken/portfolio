@@ -15,16 +15,16 @@ interface ProjectPageProps {
 
 const ProjectSkeleton = () => (
   <div className="flex flex-row my-4 relative justify-center min-h-[275px] animate-pulse">
-    <div className="flex-grow bg-gray-700 rounded h-[275px]" />
+    <div className="flex-grow bg-background rounded h-[275px]" />
     <div className="max-md:absolute flex flex-col md:ml-4 max-md:h-full justify-evenly md:w-1/2 space-y-4">
-      <div className="h-4 bg-gray-700 rounded w-1/4" />
-      <div className="h-6 bg-gray-700 rounded w-3/4" />
+      <div className="h-4 bg-background rounded w-1/4" />
+      <div className="h-6 bg-background rounded w-3/4" />
       <div className="flex gap-2">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-6 bg-gray-700 rounded w-16" />
+          <div key={i} className="h-6 bg-background rounded w-16" />
         ))}
       </div>
-      <div className="h-20 bg-gray-700 rounded" />
+      <div className="h-20 bg-background rounded" />
     </div>
   </div>
 );
@@ -93,11 +93,11 @@ const ProjectPage: React.FC<ProjectPageProps> = ({
 
   if (error) {
     return (
-      <div className="text-red-500 text-center py-8">
+      <div className=" text-center py-8">
         {error}
         <button
           onClick={() => setError(null)}
-          className="ml-4 px-4 py-2 bg-gray-800 rounded hover:bg-gray-700"
+          className="ml-4 px-4 py-2 bg-background text-grey3 rounded hover:bg-grey3"
         >
           Try Again
         </button>
@@ -111,7 +111,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({
         <div className="flex justify-center md:justify-start my-5">
           <Nav />
         </div>
-        <h1 className="text-3xl py-5 font-bold max-md:text-center text-yellow">
+        <h1 className="text-3xl py-5 font-bold max-md:text-center text-grey3">
           Projects
         </h1>
 
@@ -126,14 +126,14 @@ const ProjectPage: React.FC<ProjectPageProps> = ({
                 placeholder="Search projects"
                 value={query}
                 onChange={handleSearchChange}
-                className="block w-full rounded-md px-4 py-1 focus:border-primary-500 focus:ring-primary-500 border-gray-900 bg-[#151417] text-gray-200"
+                className="block w-full rounded-md px-4 py-1 focus:border-e-cyan-50 focus:ring-primary-500 text-grey2 bg-background border border-white text-gray3"
               />
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                className="absolute right-3 top-2 h-4 w-5 text-grey"
+                className="absolute right-3 top-2 h-4 w-5 text-grey3"
               >
                 <path
                   strokeLinecap="round"
@@ -157,8 +157,8 @@ const ProjectPage: React.FC<ProjectPageProps> = ({
                     onClick={() => handleTagClick(item.label)}
                     className={`block md:inline-block rounded ${
                       tag === item.label
-                        ? "bg-yellow text-background"
-                        : "bg-[#151417] text-grey hover:bg-grey3 hover:text-background"
+                        ? "bg-grey3 text-background"
+                        : "bg-background text-grey hover:bg-grey3 hover:text-background"
                     } border-grey border px-3 py-1`}
                   >
                     {item.label}
@@ -193,8 +193,8 @@ const ProjectPage: React.FC<ProjectPageProps> = ({
             disabled={currentPage === 1}
             className={`block md:inline-block rounded px-3 py-1 ${
               currentPage === 1
-                ? "bg-gray-700 text-gray-400 cursor-not-allowed"
-                : "bg-background text-grey border-grey hover:bg-yellow hover:text-background border"
+                ? "bg-[#222222] text-grey cursor-not-allowed"
+                : "bg-background text-grey border-grey hover:bg-grey hover:text-background border"
             }`}
           >
             Previous
@@ -217,8 +217,8 @@ const ProjectPage: React.FC<ProjectPageProps> = ({
             disabled={startIndex + ITEMS_PER_PAGE >= filteredProjects.length}
             className={`block md:inline-block rounded px-3 py-1 ${
               startIndex + ITEMS_PER_PAGE >= filteredProjects.length
-                ? "bg-gray-700 text-gray-400 cursor-not-allowed"
-                : "bg-background text-grey border-grey hover:bg-yellow hover:text-background border"
+                ? "bg-[#222222] text-grey cursor-not-allowed"
+                : "bg-background text-grey border-grey hover:bg-grey3 hover:text-background border"
             }`}
           >
             Next

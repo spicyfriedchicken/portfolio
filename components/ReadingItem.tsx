@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import { AiFillCaretLeft, AiFillCaretRight } from "react-icons/ai";
 import { ReadingItem as ReadingItemProps } from "@/types";
+import clsx from "clsx";
 
 const ReadingItem: React.FC<ReadingItemProps> = ({
   imageUrl,
@@ -10,9 +10,10 @@ const ReadingItem: React.FC<ReadingItemProps> = ({
   bookAuthor,
   description,
   bookLink,
+  className,
 }) => {
   return (
-    <div className="flex flex-row justify-evenly border rounded-xl py-4">
+    <div className={clsx("flex border-b md:last:border-b-0 py-3", className)}>
       <a
         className="flex items-center hover:text-grey"
         href="https://github.com"
@@ -23,8 +24,8 @@ const ReadingItem: React.FC<ReadingItemProps> = ({
         <Image
           src={imageUrl}
           alt={bookName}
-          width={100}
-          height={125}
+          width={90}
+          height={90}
           style={{ width: "auto", height: "auto" }} // Maintain aspect ratio
           className="justify-center items-center"
         />
@@ -37,7 +38,6 @@ const ReadingItem: React.FC<ReadingItemProps> = ({
           {bookName}
         </a>
         <h4 className="text-sm text-grey2">{bookAuthor}</h4>
-        <h6 className="text-xs text-grey">{description}</h6>
         <h4>
           <a
             href={notesLink}

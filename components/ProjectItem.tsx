@@ -36,7 +36,7 @@ const ProjectItem: React.FC<ProjectProps> = ({
       <div className="max-md:absolute max-md:text-center flex flex-col md:ml-4 max-md:h-full justify-evenly md:w-1/2">
         <h3 className="text-sm text-grey">{category}</h3>
         <a
-          className="text-base text-yellow font-semibold hover:underline hover:text-grey3"
+          className="text-base text-grey3 font-semibold hover:underline hover:text-grey3"
           href={githubLink ?? "#"} // safe default if missing
         >
           {title}
@@ -55,7 +55,7 @@ const ProjectItem: React.FC<ProjectProps> = ({
         <div className="text-xl flex gap-4 flex-row max-md:justify-center">
           {githubLink && (
             <a
-              className="hover:-translate-y-1 hover:text-grey3 transition-transform cursor-pointer text-yellow dext--grey"
+              className="hover:-translate-y-1 hover:text-grey3 transition-transform cursor-pointer text-grey3 dext--grey"
               href={githubLink}
               target="_blank"
               rel="noreferrer"
