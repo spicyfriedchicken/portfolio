@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, ReactNode } from "react";
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowLeft, Clock } from 'lucide-react';
-import { MDXProvider } from '@mdx-js/react';
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, Clock } from "lucide-react";
+import { MDXProvider } from "@mdx-js/react";
 import Nav from "./Nav";
 interface ComponentProps {
   children?: ReactNode;
@@ -17,22 +17,16 @@ interface ComponentProps {
 
 const components = {
   // Headers with blog-specific classes
-  h1: (props: ComponentProps) => (
-    <h1 className="mdx-h1" {...props} />
-  ),
-  h2: (props: ComponentProps) => (
-    <h2 className="mdx-h2" {...props} />
-  ),
-  h3: (props: ComponentProps) => (
-    <h3 className="mdx-h3" {...props} />
-  ),
-  
+  h1: (props: ComponentProps) => <h1 className="mdx-h1" {...props} />,
+  h2: (props: ComponentProps) => <h2 className="mdx-h2" {...props} />,
+  h3: (props: ComponentProps) => <h3 className="mdx-h3" {...props} />,
+
   // Enhanced image component
   img: ({ src, alt, ...props }: ComponentProps) => {
     if (!src) return null;
-    
-    const isExternal = src.startsWith('http');
-    
+
+    const isExternal = src.startsWith("http");
+
     return (
       <div className="my-12 relative w-full">
         <div className="relative aspect-[16/9] w-full">
@@ -64,25 +58,31 @@ const components = {
       </div>
     );
   },
-  
+
   // Other components
   p: (props: ComponentProps) => (
     <p className="text-gray-300 text-lg leading-relaxed my-6" {...props} />
   ),
-  
+
   a: (props: ComponentProps) => (
-    <Link 
-      {...props} 
-      href={props.href || '#'} 
+    <Link
+      {...props}
+      href={props.href || "#"}
       className="text-blue-400 hover:text-blue-300 underline transition-colors"
     />
   ),
-  
+
   ul: (props: ComponentProps) => (
-    <ul className="list-disc list-inside text-gray-300 my-6 space-y-2" {...props} />
+    <ul
+      className="list-disc list-inside text-gray-300 my-6 space-y-2"
+      {...props}
+    />
   ),
   ol: (props: ComponentProps) => (
-    <ol className="list-decimal list-inside text-gray-300 my-6 space-y-2" {...props} />
+    <ol
+      className="list-decimal list-inside text-gray-300 my-6 space-y-2"
+      {...props}
+    />
   ),
   li: (props: ComponentProps) => (
     <li className="text-lg leading-relaxed ml-4" {...props} />
@@ -98,13 +98,13 @@ interface BlogContentProps {
   category?: string;
 }
 
-const BlogContent = ({ 
-  mdxContent, 
+const BlogContent = ({
+  mdxContent,
   title = "Untitled",
   author = "Oscar Abreu",
   date = "September 25, 2023",
   readTime = "24 min read",
-  category = "Blogs"
+  category = "Blogs",
 }: BlogContentProps) => {
   const [mounted, setMounted] = useState(false);
 
@@ -117,22 +117,27 @@ const BlogContent = ({
   return (
     <div className="flex flex-col min-h-screen font-body  bg-background">
       <main className="text-sm my-5 mx-5">
-        <div className="flex flex-col max-w-4xl m-auto text-grey text-base ">
+        <div className="flex flex-col max-w-3xl m-auto text-grey2 text-base ">
           <div className="flex justify-center md:justify-start my-5">
             <Nav />
           </div>
-          
+
           {/* Blog Header */}
           <div className="mb-9">
             <div className="flex items-center space-x-4 mb-4">
-              <Link href="/blogs" className="text-gray-400 hover:text-grey3 transition-colors flex items-center">
+              <Link
+                href="/blogs"
+                className="text-gray-400 hover:text-grey2 transition-colors flex items-center"
+              >
                 <ArrowLeft className="w-5 h-5 mr-2" />
                 {category}
               </Link>
             </div>
-            
-            <h1 className="text-4xl font-bold text-yellow mb-8 tracking-tight">{title}</h1>
-            
+
+            <h1 className="text-4xl font-bold text-yellow mb-8 tracking-normal">
+              {title}
+            </h1>
+
             <div className="flex items-center space-x-6">
               <div className="flex items-center">
                 <Image
@@ -143,8 +148,8 @@ const BlogContent = ({
                   className="rounded-full mr-3"
                 />
                 <div>
-                  <p className="text-grey3 font-medium">{author}</p>
-                  <div className="flex items-center text-gray-400 text-sm">
+                  <p className="text-grey2 font-medium">{author}</p>
+                  <div className="flex items-center text-gray-400 text-sm ">
                     <span>{date}</span>
                     <span className="mx-2">•</span>
                     <div className="flex items-center">
@@ -158,7 +163,7 @@ const BlogContent = ({
           </div>
 
           {/* MDX Content */}
-          <article className="prose prose-invert mdx-content max-w-none">
+          <article className="prose prose-invert mdx-content max-w-none leading-relaxed">
             {mdxContent}
           </article>
         </div>

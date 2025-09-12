@@ -84,14 +84,14 @@ const HomeSection = () => {
 
   return (
     <section id="home">
-      <div className="flex flex-col max-w-4xl m-auto text-grey text-lg">
+      <div className="flex flex-col max-w-4xl m-auto text-grey text-lg leading-relaxed">
         {/* Navigation */}
         <div className="flex justify-center md:justify-start my-5">
           <Nav />
         </div>
 
         {/* Profile Section */}
-        <div className="flex flex-row max-md:flex-col md:mt-10 md:border-l md:border-r md:border-t border-white">
+        <div className="flex flex-row max-md:flex-col md:mt-10 md:border-l md:border-r md:border-t border-grey3">
           {/* Profile Card */}
           <div className="flex flex-col md:w-1/3 justify-center border-r max-md:border-l max-md:border-t">
             <section className="flex flex-col justify-center items-center max-md:border-grey py-5">
@@ -115,12 +115,12 @@ const HomeSection = () => {
 
               {/* Profile Info */}
               <div className="flex flex-col justify-center items-center space-y-4 py-6 text-sm text-center text-grey">
-                <h1 className="text-yellow text-lg font-bold">Oscar Abreu</h1>
-                <h2 className="text-grey3 text-sm">
+                <h1 className="text-grey3 text-lg font-bold">Oscar Abreu</h1>
+                <h2 className="text-grey2 text-sm">
                   {" "}
                   Machine Learning Engineer
                 </h2>
-                <h3 className="text-xs text-grey2">
+                <h3 className="text-xs text-grey">
                   Georgia Institute of Technology <br />
                   MS Computer Science <br />
                   May 2027
@@ -134,7 +134,7 @@ const HomeSection = () => {
                     target="_blank"
                   >
                     <AiOutlineGithub
-                      className="hover:-translate-y-1 hover:text-grey3 transition-transform cursor-pointer text-yellow"
+                      className="hover:-translate-y-1 hover:text-grey3 transition-transform cursor-pointer text-grey"
                       size={28}
                     />
                   </a>
@@ -144,7 +144,7 @@ const HomeSection = () => {
                     target="_blank"
                   >
                     <AiOutlineLinkedin
-                      className="hover:-translate-y-1 hover:text-grey3 transition-transform cursor-pointer text-yellow"
+                      className="hover:-translate-y-1 hover:text-grey3 transition-transform cursor-pointer text-grey"
                       size={28}
                     />
                   </a>
@@ -154,7 +154,7 @@ const HomeSection = () => {
                     target="_blank"
                   >
                     <AiOutlineYoutube
-                      className="hover:-translate-y-1 hover:text-grey3 transition-transform cursor-pointer text-yellow"
+                      className="hover:-translate-y-1 hover:text-grey3 transition-transform cursor-pointer text-grey"
                       size={28}
                     />
                   </a>
@@ -169,7 +169,7 @@ const HomeSection = () => {
                         <a
                           className={`block md:inline-block rounded ${
                             isLastItem
-                              ? "text-background bg-yellow border-yellow hover:bg-grey3 hover:text-background hover:border-grey3"
+                              ? "text-background bg-grey3 border-grey3 hover:bg-grey3 hover:text-background hover:border-grey3"
                               : "text-grey bg-background border-grey hover:bg-grey3 hover:text-background hover:border-grey3"
                           } border px-4 py-1`}
                         >
@@ -184,42 +184,40 @@ const HomeSection = () => {
           </div>
 
           {/* About Section */}
-          <div className="flex flex-col font-light md:w-2/3 leading-relaxed text-sm  text-grey2 font-mono">
+          <div className="flex flex-col md:w-2/3 leading-relaxed text-sm">
             <div className="max-md:border-l max-md:border-r max-md:border-t">
-              <h3 className="text-begin text-xl  text-background font-bold text-center my-3 max-md:border-l max-md:border-r max-md:border-t bg-grey3">
+              <h3 className="text-begin text-xl  text-background font-bold text-center my-3 max-md:border-l max-md:border-r max-md:border-t bg-grey2">
                 Intro
               </h3>
               <hr></hr>
             </div>
-            <div className="flex items-center justify-center max-md:border-l max-md:border-r">
-              <div className="flex flex-col font-extralight space-y-2 md:mx-4 leading-relaxed text-sm py-2 max-md:space-y-6 px-3">
-                <p className="max-md:justify-center">
-                  I am a systems software engineer focused on multimedia machine
-                  learning systems, and efficient storage/retrieval. I aspire to
-                  spend the rest of my career working with low-level C++ and ML
-                  systems. I am looking to further develop these skills through
-                  full-time employment.
+            <div className="flex items-center justify-center max-md:border-l max-md:border-r h-full">
+              <div className="flex flex-col space-y-2 md:mx-4 leading-relaxed text-sm px-3 text-grey2 max-md:space-y-6 my-3 ">
+                <p className="text-sm">
+                  I am a systems software engineer passionate about multimedia
+                  machine learning, storage and retrieval systems, backend
+                  engineering, and graphics. My journey began with small Arduino
+                  projects during my time in retail and healthcare, gradually
+                  evolving into a deeper focus on systems and performance-driven
+                  development across multiple domains.
                 </p>
                 <p>
-                  {" "}
-                  Prior to my journey into software engineering through Arduino
-                  projects, I worked as a Medical Assistant in healthcare. This
-                  experience provided me with a strong foundation in clear
-                  communication and collaborative teamwork, skills that I have
-                  found translate seamlessly into effective software
-                  development.
+                  I aim to continue growing through internships, full-time
+                  opportunities, and a commitment to life-long
+                  learning—especially in tackling challenges that push the
+                  boundaries of performance and efficiency.
                 </p>
                 <p>
-                  At the present moment, this page is under construction. Soon,
-                  it will track my technical tutorials, art and music! Stay
-                  tuned for updates!
+                  This page is currently under construction. Soon, it will
+                  feature my technical tutorials, achievements, and music ...
+                  stay tuned!
                 </p>
               </div>
             </div>
           </div>
         </div>
         <div className="border-t border-l border-r">
-          <h3 className="text-center text-xl my-3 bg-grey3 text-background font-bold">
+          <h3 className="text-center text-xl my-3 bg-grey2 text-background font-bold">
             Education
           </h3>
         </div>
@@ -238,7 +236,7 @@ const HomeSection = () => {
               </div>
               <div className="flex-1 space-y-2">
                 <div className="flex justify-between items-start">
-                  <h4 className="text-base font-semibold text-yellow">
+                  <h4 className="text-base font-semibold text-grey3">
                     Georgia Institute of Technology
                   </h4>
                   <span className="text-xs max-md:hidden">May 2027</span>
@@ -274,7 +272,7 @@ const HomeSection = () => {
               </div>
               <div className="flex-1 space-y-2 text-grey">
                 <div className="flex justify-between items-start">
-                  <h4 className="text-base font-semibold text-yellow">
+                  <h4 className="text-base font-semibold text-grey3">
                     New York University
                   </h4>
                   <span className="text-xs max-md:hidden">Dec 2024</span>
@@ -333,7 +331,7 @@ const HomeSection = () => {
               </div>
               <div className="flex-1 space-y-2">
                 <div className="flex justify-between items-start">
-                  <h4 className="text-base font-semibold text-yellow">
+                  <h4 className="text-base font-semibold text-grey3">
                     Bachelor of Science in Biochemistry
                   </h4>
                   <span className="text-xs max-md:hidden">May 2021</span>
@@ -368,7 +366,7 @@ const HomeSection = () => {
 
         {/* Experience Section */}
         <div className="border-l border-r">
-          <h3 className="text-xl font-mono my-3 text-center font-bold bg-grey3 text-background">
+          <h3 className="text-xl font-mono my-3 text-center font-bold bg-grey2 text-background">
             Experience
           </h3>
         </div>
@@ -390,7 +388,7 @@ const HomeSection = () => {
         </div>
         {/* Research Section */}
         <div className="border-l border-r">
-          <h3 className="text-xl font-mono my-3 text-center bg-white text-background font-bold">
+          <h3 className="text-xl font-mono my-3 text-center bg-grey2 text-background font-bold">
             Research
           </h3>
         </div>
@@ -419,7 +417,7 @@ const HomeSection = () => {
             {skills.map((skill, idx) => (
               <p
                 key={idx}
-                className="border rounded px-3 py-1 mx-1 my-1 bg-yellow text-background border-yellow"
+                className="border rounded px-3 py-1 mx-1 my-1 bg-grey3 text-background border-grey3"
               >
                 {skill}
               </p>
@@ -428,7 +426,7 @@ const HomeSection = () => {
         </div>*/}
         {/* Projects Section */}
         <div className="border-l border-r">
-          <div className="text-xl my-3 font-mono font-bold text-center text-background bg-grey3">
+          <div className="text-xl my-3 font-mono font-bold text-center text-background bg-grey2">
             Projects
           </div>
         </div>
@@ -436,7 +434,7 @@ const HomeSection = () => {
         <div className="flex flex-col items-center border ">
           <div className="flex items-center w-full max-w-4xl mx-auto">
             <button
-              className="text-yellow hover:text-grey3 transition-colors p-2"
+              className="text-grey2 hover:text-grey3 transition-colors p-2"
               onClick={handlePrevProject}
               onMouseEnter={() => handleArrowHover("left")}
               onMouseLeave={() => setHoveredProject(null)}
@@ -457,7 +455,7 @@ const HomeSection = () => {
             </div>
 
             <button
-              className="text-yellow hover:text-grey3 transition-colors p-2"
+              className="text-grey2 hover:text-grey3 transition-colors p-2"
               onClick={handleNextProject}
               onMouseEnter={() => handleArrowHover("right")}
               onMouseLeave={() => setHoveredProject(null)}
@@ -470,10 +468,10 @@ const HomeSection = () => {
         {/* Blog and Reading List Section */}
         <div className="flex flex-col">
           <div className="flex flex-col md:flex-row  border-l border-r">
-            <h4 className="text-xl text-center font-mono text-background bg-grey3 w-full my-3 md:border-r md:w-1/2 font-bold md:border-background">
+            <h4 className="text-xl text-center font-mono text-background bg-grey2 w-full my-3 md:border-r md:w-1/2 font-bold md:border-background">
               Recent Blogs
             </h4>
-            <h4 className="text-xl text-center font-mono text-background bg-grey3 w-full my-3 md:border-l md:w-1/2 max-md:hidden font-bold md:border-background">
+            <h4 className="text-xl text-center font-mono text-background bg-grey2 w-full my-3 md:border-l md:w-1/2 max-md:hidden font-bold md:border-background">
               Reading List
             </h4>
           </div>

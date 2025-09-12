@@ -1,16 +1,23 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { useMemo } from "react";
 
 interface NavLinkProps {
   href: string;
   children: React.ReactNode;
   number: string;
 }
+const normalize = (p: string) => (p === "/" ? "/" : p.replace(/\/+$/, ""));
 
 const NavLink = ({ href, children, number }: NavLinkProps) => {
   const pathname = usePathname();
-  const isActive = pathname === href;
+  const isActive = useMemo(() => {
+    const p = normalize(pathname || "/");
+    const h = normalize(href);
+    if (h === "/") return p === "/"; // home should be exact
+    return p === h || p.startsWith(h + "/"); // allow subroutes
+  }, [pathname, href]);
 
   return (
     <div className="flex flex-col items-end font-mono border">

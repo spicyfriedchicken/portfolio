@@ -27,7 +27,7 @@ const BlogLayout = ({ children }: BlogLayoutProps) => {
                 type="text"
                 aria-label="Search blogs"
                 placeholder="Search blogs"
-                className="block w-full rounded-md px-4 py-1 focus:border-primary-500 focus:ring-primary-500 text-grey3 border border-grey3 bg-background text-gray-200"
+                className="block w-full rounded-md px-4 py-1 focus:border-primary-500 focus:ring-primary-500 text-grey3 border border-grey3 bg-background "
               />
               <svg
                 xmlns="http://www.w3.org/2000/svg"

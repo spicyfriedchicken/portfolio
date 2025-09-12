@@ -1,0 +1,352 @@
+---
+title: 'GoLang'
+date: '2025-01-30'
+tags: ['Artificial Intelligence', 'Calculus', 'Linear Algebra', 'Fun']
+draft: false
+summary: 'Have you ever wondered how a computer recognizes hand written digits? Read more to implement your own neural network for this task!'
+---
+
+import TableOfContents from "@/components/TableOfContents"
+import PDFViewer from "@/components/PDFViewer";
+
+
+<TableOfContents asDisclosure indentDepth={2} exclude="Overview" />
+# Chapter Two: Learning GoLang
+
+**The Predeclared Types**
+
+- Question: What is a *predeclared type* in Go?
+
+    In Go, a predeclared type is one of the basic types that are implicitly declared in the language specification and available for use without any explicit declaration by the programmer. Examples include fundamental types like **`int`**, **`float64`**, **`bool`**, and **`string`**.
+
+
+Zero Value
+
+- **Question:** What is the zero value in Go programming language?
+    - **Answer:** In Go, the zero value is a default value assigned to variables that are declared but not initialized. This feature helps make code clearer and reduces bugs related to uninitialized variables.
+
+Literals
+
+- What is a Go *literal?*
+
+    An explicitly specified number, character, or string.
+
+- **Question:** What are the major literals in Go?
+    - Integer literals (e.g., **`1`**, **`2`**, **`100`**)
+    - Floating-point literals (e.g., **`3.14`**, **`.5`**, **`1.0e4`**)
+    - Imaginary literals (e.g., **`0i`**, **`3.14i`**)
+    - Rune literals (e.g., **`'a'`**, **`'β'`**, **`'\n'`**)
+    - String literals (e.g., **`"hello"`**, **`"世界"`**)
+    - Bool literals (**`'true'` , `'false'` )**
+    - Composite literals (e.g, […]arr, []slices)
+- Question: How are literals distinct from datatypes in Go?
+
+    Literals - Discrete values/expressions that the user/programmer defines. Datatypes however,  specify the kind of data that a variable can hold and tell the computer how to handle them. They are distinct in that a ‘7’ is an integer literal whereas ‘7.0’ is a float literal. However, an integer variable’s datatype is an integer. The following code, for example leads to an error. Here the datatype of a is int, but if we attempt to assign a float literal to an integer variable, it will not work! If we set a = 47.0, it will work as Go will typecast the float literal into an integer literal. It is important to tell the difference from both.
+
+    ![Screenshot 2024-02-20 at 3.36.56 PM.png](Chapter%20Two%20Learning%20GoLang%2015521e9a2df8446a843fed01166279b9/Screenshot_2024-02-20_at_3.36.56_PM.png)
+
+- Question: How do we represent binary, octal, base10 and hex integer literals in Go?
+
+    Integer literals in Go are base 10 by default. Other bases can be indicated with prefixes: **`0b`** for binary, **`0o`** for octal, **`0x`** for hexadecimal
+
+- **Question:** How do we express exponents and floating-point in Go? What about hex with exponent?
+    - Floating-point literals may include a decimal point, an exponent (indicated by **`e`**), or both. They can also be written in hexadecimal with a **`0x`** prefix and **`p`** to indicate the exponent. Underscores are allowed for readability.
+- Question: Is `var a int = 1_000_000` valid? How about `var a int = _1_000_000_`
+
+    The first is valid. Underscore within an int improves readability, however underscores CANNOT be at the start and end, so the 2nd is invalid.
+
+- **Question:** What is a rune literal in Go, and how can it be represented?
+    - A rune literal represents a character and is surrounded by single quotes. It can be written as a Unicode character, an octal, a hexadecimal number, or using escape sequences like newline (**`'\n'`**) or tab (**`'\t'`**).
+- Question:  What are the possible representations of Rune literals in Go?
+    - Single Unicode characters ('a')
+    - 8-bit octal numbers ('\141')
+    - 8-bit hexadecimal numbers ('\x61')
+    - 16-bit hexadecimal num‐ bers ('\u0061')
+    - 32-bit Unicode numbers ('\U00000061').
+- **Question:** What characters cannot appear in an interpreted string literal in Go?
+    - In an interpreted string literal in Go, unescaped backslashes (**`\`**), unescaped newlines, and unescaped double quotes (**`"`**) cannot appear. To include these characters, they must be escaped (e.g., **`"\n"`** for a newline, **`\"`** for double quotes).
+- **Question:** How do you include special characters like newlines and double quotes in an interpreted string literal in Go?
+    - To include special characters in an interpreted string literal, you use escape sequences. For a newline, use **`\n`**, and for double quotes within the string, use **`\"`**. Example: **`"Greetings\n\"Salutations\""`**.
+- Question: What is a raw string literal in Go? What symbol do we use?
+    - A raw string literal in Go is delimited by backquotes (`) and can contain any characters except backquotes. There's no escape character, meaning all characters are included as is, making it suitable for multi-line strings or including special characters directly.
+- Question: There are two types of string literals in Go: ___ and ___.
+
+    Raw string literals (``) and interpreted string literals (””)
+
+
+Numeric Types
+
+- Question: What are three basic types in Go?
+    1. Numeric Types (Integer, Floating, Complex)
+    2. Boolean Types (bool)
+    3. Text Types (rune (*char in C)*, string)
+- Question: Of the numeric type, what are the the three categories in Go?
+
+    Integer  (Signed, Unsigned, Machine)
+
+    Floating Point (float32 and float64)
+
+    Complex (complex64 and complex128)
+
+- Question: What are the the twelve numeric types in Go?
+
+    int, int8, int16, int32, int64, uint, uint8, uint16 ,uint32, uint64, uintptr, rune
+
+- Question: A **`byte`** is an alias for ___. The aliases **`int` and `uint`** take the type dependent on ___
+
+    A **`byte`** is an alias for uint8. The aliases **`int` and `uint`** take the type dependent on the CPU. On a 32-bit CPU,  **`int` and `uint`** are 32-bit signed integers like **`int32`and `uint32`**. On most 64-bit CPUs,  **`int` and `uint`** are 64-bit signed integers, just like  **`int64` and `uint64`**.
+
+- Question: What are the the two floating-point types in Go?
+
+    float32 and float64
+
+- Question: What are the two complex types in Go?
+
+    complex64, complex128
+
+- Question: What are the two datatypes that are considered ‘text’ Go?
+
+    rune and string
+
+- **Question:** What is the zero value for all integer and floating-point types in Go?
+    - The zero value for all integer and floating-point types in Go is **`0`**.
+- **Question:** What are the special integer type names and their aliases in Go?
+    - In Go, **`byte`** is an alias for **`uint8`**, and **`rune`** is an alias for **`int32`**. The type **`int`** can vary in size depending on the platform, acting as **`int32`** on 32-bit systems and **`int64`** on most 64-bit systems.
+
+Integer Operators
+
+- **Question:** What operators are supported by Go integers?
+    - Go integers support arithmetic operators (+, -, *, /, %), comparison operators (==, !=, >, >=, <, <=), and bitwise operators (&, |, ^, &^, <<, >>).
+- Question: What are the bitwise operators in Go?
+
+    bitwise operators (&, |, ^, &^, <<, >>).
+
+
+Floating-point Types
+
+- Question: What is the zero-value for numeric types?
+
+    Shockingly, it’s 0.
+
+- Question: Are you allowed to compare two floats with comparison operators (≤, ≥, etc.)?
+
+    While **Go lets you use** **== and != to compare floats**, don’t do it. Because of the inexact nature of floats, two floating-point values might not be equal when you think they should be. Instead, define a maximum allowed variance and see if the difference between two floats is less than that.
+
+
+Complex (Skipped)
+
+**Strings And Runes**
+
+- **Question:** What is the zero value for a string in Go?
+    - The zero value for a string in Go is the empty string (**`""`**).
+- **Question**: Strings in Go are mutable or immutable?
+
+    Strings in Go are immutable; you can reassign the value of a string variable, but you cannot change the value of the string that is assigned to it.
+
+- **Question:** If I change a rune in a string a := "Hello World" a[0]='p' would it work? Why or why not?
+    - Strings in Go are immutable. You cannot change the value of a string once it is assigned, but you can reassign the variable to a new string value.
+- **Question:** What is a rune in Go, and how does it relate to **`int32`**?
+    - A rune in Go is an alias for the **`int32`** type and represents a single Unicode code point. Although they are handled equally by the compiler, use **`rune`** to clarify the intent when dealing with individual characters.
+- Question:  How do you compare two strings for equality in Go, and what is the syntax for comparing if two strings are not equal?
+
+    In Go, strings are compared for equality using the **`==`** operator. To check if two strings are not equal, the **`!=`** operator is used. For example, if **`str1`** and **`str2`** are strings, **`str1 == str2`** evaluates to **`true`** if they are equal, and **`str1 != str2`** evaluates to **`true`** if they are not equal.
+
+- Question: How do you compare the ordering of two strings in Go, and what operators are used for this purpose?
+
+    In Go, the ordering of strings can be compared using the **`>`**, **`>=`**, **`<`**, or **`<=`** operators. These operators compare strings based on lexicographical (dictionary) order. For example, **`str1 > str2`** evaluates to **`true`** if **`str1`** comes after **`str2`** lexicographically. Similarly, **`str1 < str2`** checks if **`str1`** comes before **`str2`**, and so on with the **`>=`** and **`<=`** operators for inclusive comparisons.
+
+
+**Explicit Type Conversion**
+
+- **Question:** How does Go handle automatic type promotion in operations involving different numeric types?
+    - Go does not allow automatic type promotion. You must explicitly convert variables to the same type to perform arithmetic or comparison operations between them.
+- Question: I have the following Go code, and I want to print the addition of x and y, what are my two options?
+Code:
+**`var** x **int** = 10
+**var** y **float64** = 30.2`
+
+    **Type cast either x into y’s datatype or typecast y into x’s datatype as shown:
+    `var** x **int** = 10
+    **var** y **float64** = 30.2
+    **var** sum1 **float64** = float64(x) + y
+    **var** sum2 **int** = x + int(y)
+    fmt.Println(sum1, sum2)`
+
+- Question: If I want to evaluate an integer as a boolean in C++, I can use its comparison operator with boolean expressions to check for non-zero values. Why can’t we do this with Go?
+
+    In many languages, a nonzero number or a nonempty string can be interpreted as a boolean true (such as C/C++), but since **all** type conversions in Go are explicit, you cannot treat another Go type as a boolean!
+
+
+Literals are Untyped
+
+- **Question**: We say literals in Go are ‘untyped’. What does this mean?
+
+    In Go, untyped literals can be assigned to variables of different but compatible types without explicit conversion, e.g., an integer literal to a float64 variable. However, this flexibility doesn't extend to incompatible types, so you can't assign numeric literals to string variables or vice versa without explicit conversion.
+    i.e: This works!
+    **`var** y **float64** = 200.3 * 5`
+
+    This does not:
+    `var a int = "text”`
+
+
+**var Versus :=**
+
+- **Question:** What default type is assigned to integer and floating-point literals in Go?
+    - Integer literals default to the **`int`** type, and floating-point literals default to the **`float64`** type in Go.
+- **Question:** How do you declare a variable in Go using the **`var`** keyword?
+    - You can declare a variable with the **`var`** keyword followed by the variable name, type, and optionally an initial value. Example: **`var x int = 10`**.
+- **Question:** Show how to declare multiple values using of the same type in a single line a variables of different types using a declaration list:
+
+    ```go
+    **var** x, y **int** = 10, 20
+    ```
+
+    ```go
+    **var** (
+    x **int**
+    y = 20
+    z **int** = 30
+    d, e = 40, "hello"
+    f, g **string
+    )**
+    ```
+
+- **Question:** When is the **`:=`** syntax used for variable declaration in Go?
+    - The **`:=`** syntax is used for short variable declaration and assignment within functions. It infers the variable's type from the right-hand side expression. The limitation is that **`:=`** cannot be used outside of function bodies.
+- **Question:** Show both ways to declare multiple values of different type in a single line in Go:
+
+    ```go
+    **var** x, y = 10, "hello"
+    x, y := 10, "hello"
+    ```
+
+- Question: I want to explicitly declare my variable x to be of type uint64. Should I use **`:=` or `var`?**
+
+    ```go
+    x, y uint64 := 10, 20 // INVALID CODE
+    var x, y uint64 = 10, 20 // VALID CODE
+    ```
+
+- Question: I want to reinitialize my defined uint64 x variable to be 502. Should I use **`:=` or `var`?**
+
+    ```go
+    var x uint64 = 99999
+
+    var x uint64 = 502 // INVALID CODE
+    x := 502 // VALID CODE
+    ```
+
+- Question: I want to initialize my x variable to be a ‘zero value’ implicitly. Should I use **`:=` or `var`?**
+
+    ```go
+    var x uint64 // VALID CODE
+    x := // INVALID CODE
+    ```
+
+
+Using Const
+
+- **Question:** What keyword is used in Go to declare a value as immutable?
+    - The **`const`** keyword is used in Go to declare a value as immutable.
+- Question: What are the two reasons I should always use var when outside of a function?
+    1. := is not legal at the package-block level.
+    2. If you’re assigning a variable at the package-block level, then you really must want a **const,** as it’s bad practice to declare a mutable variable at that level. **const** only works with var declarations!
+- **Question:** What types of values **cant** Go constants hold?
+    - 1 - Determined-at-Compile-Time constants (i.e the length of an input string)
+     2 - Interfaces
+     3 - Pointers
+     4 - Non-Basic Literals (arrays, slices, maps, etc)
+- What’s the problem with this code?
+`x := 5
+y := 10
+**const** z = x + y`
+
+    This will not compile.
+    Constants in Go must be determined at compile-time, not runtime. The expression **`x + y`** depends on variables, which are evaluated at runtime, making it ineligible for compile-time constant evaluation. This is why **`const z = x + y`** will not compile.
+
+
+Typed and Untyped Constants
+
+- **Question:** What is the difference between typed and untyped constants in Go?
+    - **Answer:** Typed constants in Go can only be assigned to variables of the same type, whereas untyped constants are like literals with no specific type but have a default type used when no other type is inferred.
+- **Question:** Why might you choose to keep a constant untyped in Go?
+    - **Answer:** Keeping a constant untyped offers more flexibility, allowing it to be used with multiple numeric types and avoiding compile-time errors due to type mismatches.
+- Question: This is an example of _____ (typed/untyped) constant declaration:
+**`const** x = 10`. Will it work with **var** y **int** = x, **var** z **float64** = x?
+
+    Untyped. y and z can take the value of untyped x!
+
+- Question: This is an example of _____ (typed/untyped) constant declaration:
+**`const** x int = 10`. Will it work with **var** y **int** = x, **var** z **float64** = x?
+
+    Typed. y and z cant take the value of int x, and will cause a compile-time error:
+    `cannot use x (type int) as type float64 in assignment`
+
+- **Question:** What is Go's policy on unused local variables, and how does it differ for constants?
+    - **Answer:** Go requires every declared local variable to be read, making it a compile-time error not to do so. However, Go allows the creation of unread constants since they are calculated at compile time and cannot have side effects.
+- In Golang, *every declared local variable must be read at least once.*  It is a _____ error to declare a local variable and to not read its value at least once.
+
+    *compile-time error.* This rule is checked at compile-time to promote cleaner, more efficient code by avoiding the declaration of unnecessary variables.
+    **
+
+
+```go
+**func** main() {
+x := 10 *// this assignment isn't read!*
+x = 20
+fmt.Println(x)
+x = 30 *// this assignment isn't read!*
+```
+
+- **Question:** How should variables and constants be named within functions in Go?
+    - **Answer:** Within functions, Go favors short names, especially for variables with a small scope. It's common to use single-letter names for loop indices and other temporary variables.
+- **Question:** What naming convention does Go follow for package-level variable and constant names?
+    - **Answer:** For package-level declarations, Go uses the case of the first letter to determine if the item is accessible outside the package. Descriptive names are recommended, without including the type in the name.
+- **Question:** What does it truly mean for a language to be strongly-typed. Is this the case for Go?
+
+    Yes, Go is a strongly typed programming language. This means that the type of each variable is known at compile time, and the compiler ensures that operations and function calls are made with arguments of the correct type. In a strongly typed language like Go, types are enforced strictly by the compiler, which helps catch type-related errors early in the development process, making the code more reliable and easier to debug.
+
+- The *rune* type is an alias for the _____, just as byte is an alias for ____
+
+    The *rune* type is an alias for the int32 type, just as byte is an alias for uint8
+
+- (Var/:=)? allows you to assign values to existing variables
+
+    := does, var does not
+
+- := is legal outside of functions t/f (False)
+
+### **Assignment 1: String Literals**
+
+- **Task:** Write a Go program that demonstrates the difference between interpreted and raw string literals. Your program should include examples of how to correctly include special characters (like newlines and double quotes) in interpreted string literals and how to use raw string literals for multiline strings.
+
+### **Assignment 2: Working with Numeric Types**
+
+- **Task:** Create a Go program that:
+    1. Declares variables of different integer and floating-point types.
+    2. Performs arithmetic operations on these variables.
+    3. Demonstrates the use of specific integer types (like **`byte`** and **`rune`**) by reading a character as a **`rune`**, printing its Unicode code point, and converting it to a **`byte`**.
+    4. Includes examples of explicit type conversion between numeric types.
+    5. Compares **`float32`** and **`float64`** precision by performing the same calculations with both and displaying the results.
+
+### **Assignment 3: Variable Declarations and Constants**
+
+- **Task:** Write a Go program that:
+    1. Demonstrates the use of the **`var`** keyword to declare variables with initial values and without specifying the type explicitly.
+    2. Uses the **`:=`** syntax for short variable declaration inside a function.
+    3. Declares typed and untyped constants and shows how they can be used with different types.
+    4. Attempts to declare an unused variable and an unused constant to observe the difference in compiler behavior.
+
+### **Assignment 4: Naming Conventions and Scope**
+
+- **Task:** Create a Go program that:
+    1. Uses short, descriptive names for local variables within a function, including loop indices.
+    2. Declares package-level variables and constants with descriptive names, demonstrating Go's naming convention for accessibility outside the package.
+    3. Contains functions with local variables and constants, illustrating the scope of variable and constant declarations.
+
+### **Assignment 5: Type Inference and Promotion**
+
+- **Task:** Develop a Go program that:
+    1. Illustrates type inference using the **`:=`** operator with different types of literals.
+    2. Tries to perform operations on variables of different types to demonstrate the lack of automatic type promotion in Go, followed by the correct approach of explicit type conversion.
+    3. Discusses the default types assigned to numeric literals in different contexts by declaring literals without specifying their types and printing their types using reflection.
