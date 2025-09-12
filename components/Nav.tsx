@@ -49,10 +49,10 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
 const Nav = () => {
   return (
-    <header className="w-full py-6 flex justify-between md:items-center text-sm">
+    <header className="w-full py-6 flex justify-between max-sm:justify-center md:items-center text-sm">
       <div className="md:flex items-center text-grey3 space-x-3 font-mono">
         <Link href="/">
-          <div className="relative w-16 h-16">
+          <div className="relative w-16 h-16 max-sm:hidden">
             <Image src="/logo.svg" alt="Logo" fill className="object-contain" />
           </div>
         </Link>
@@ -68,6 +68,9 @@ const Nav = () => {
           </NavLink>
           <NavLink href="/blogs" number="03">
             Blogs
+          </NavLink>
+          <NavLink href="/achievements" number="04">
+            Achievements
           </NavLink>
         </div>
         {/*<Link

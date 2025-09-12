@@ -8,13 +8,13 @@ export interface Blog {
 }
 
 export const blogList: Blog[] = [
-  // {
-  //   title: "Exploring the Unseen Realms of Parallel Processing",
-  //   category: "Graphics",
-  //   description: "Dive into the intricate world of parallel processing with a blend of graphics, distributed systems, and deep learning. Discover my projects, insights, and experiences in this fascinating field.",
-  //   technologies: ["C++", "CUDA", "OptiX", "Thrust", "NVRTC"],
-  //   date: "January 1st, 2024",
-  //   slug: "mnist",
-  // },
-  
+  {
+    title: "Building a Neural Network from Scratch - Draft",
+    category: "ML/AI",
+    description:
+      "Building MNIST from scratch means implementing a neural network step by step—handling data loading, forward and backward propagation, and training without high-level frameworks.",
+    technologies: ["C++", "CUDA"],
+    date: "January 1st, 2024",
+    slug: "mnist",
+  },
 ];

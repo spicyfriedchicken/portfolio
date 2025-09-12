@@ -109,6 +109,7 @@ const HomeSection = () => {
                       objectPosition: "top center",
                     }}
                     className="object-cover rounded-full w-auto"
+                    priority
                   />
                 </div>
               </div>
@@ -261,12 +262,12 @@ const HomeSection = () => {
           {/* NYU Education */}
           <div className=" text-grey p-6 border-b">
             <div className="flex flex-row items-start gap-4">
-              <div className="w-16 h-16 flex-shrink-0">
+              <div className="w-16 h-16 flex-shrink-0 md:-mt-3">
                 <Image
-                  src="/nyu.svg"
+                  src="/nyu.png"
                   alt="NYU logo"
-                  width={60}
-                  height={60}
+                  width={80}
+                  height={80}
                   className="object-contain "
                 />
               </div>
@@ -275,7 +276,7 @@ const HomeSection = () => {
                   <h4 className="text-base font-semibold text-grey3">
                     New York University
                   </h4>
-                  <span className="text-xs max-md:hidden">Dec 2024</span>
+                  <span className="text-xs max-md:hidden">Jan 2025</span>
                 </div>
 
                 <p className="text-sm text-grey3">
@@ -286,7 +287,9 @@ const HomeSection = () => {
               </div>
             </div>
             <div className="space-y-2 pt-4 text-sm">
-              <p className="font-sm text-grey3 underline">Coursework:</p>
+              <p className="font-sm text-grey3 underline md:pt-2">
+                Coursework:
+              </p>
               <ul className="list-disc pl-5 space-y-1">
                 <li>
                   Discrete Mathematics, Operating Systems, Computer Networking,

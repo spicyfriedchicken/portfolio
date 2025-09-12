@@ -32,6 +32,14 @@ export interface ReadingItem {
   className: string;
 }
 
+export interface AchievementItem {
+  title: string;
+  description: string;
+  imageUrl: string;
+  date: string;
+  isCompleted: boolean;
+}
+
 export interface EducationItem {
   institutionLogo: string;
   degree: string;

@@ -48,7 +48,7 @@ export const workList = [
     color: "#B4CAF0",
   },
   {
-    companyLogo: "/sonara_logo.svg",
+    companyLogo: "/sonara_logo_white.svg",
     title: "Software Engineering Intern",
     company: "Sonara",
     date: "Sep 2024 – Dec 2024",
