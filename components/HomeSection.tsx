@@ -20,7 +20,7 @@ import {
   AiOutlineYoutube,
 } from "react-icons/ai";
 import ReadingItem from "./ReadingItem";
-
+import headshot from "@/public/headshot.webp";
 const PROFILE_ITEMS: Array<ProfileItem> = [
   {
     label: "Resume",
@@ -97,19 +97,17 @@ const HomeSection = () => {
             <section className="flex flex-col justify-center items-center max-md:border-grey py-5">
               {/* Profile Image */}
               <div className="flex justify-center">
-                <div style={{ width: "100px", height: "100px" }}>
+                <div className="flex justify-center">
                   <Image
-                    src="/headshot.webp"
+                    src={headshot}
                     alt="Oscar's Headshot"
                     width={100}
                     height={100}
-                    style={{
-                      width: "100px",
-                      height: "100px",
-                      objectPosition: "top center",
-                    }}
-                    className="object-cover rounded-full w-auto"
-                    priority
+                    className="h-[100px] w-[100px] object-cover rounded-full"
+                    sizes="100px" // <— important for a fixed-size avatar
+                    placeholder="blur" // <— perceived speed
+                    priority // <— keep if above-the-fold / LCP
+                    decoding="async" // (default, explicit is fine)
                   />
                 </div>
               </div>

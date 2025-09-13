@@ -2,8 +2,8 @@
 title: 'A Neural Network From Scratch- Draft'
 date: '2023-05-30'
 tags: ['Artificial Intelligence', 'Calculus', 'GPU', 'Linear Algebra', 'Fun']
-draft: false
-summary: ''
+draft: true
+summary: 'No one knows'
 ---
 
 import TableOfContents from "@/components/TableOfContents"
@@ -155,42 +155,6 @@ $$
 
 $L$ denotes the loss function (while the cost function is simply the average loss over all training samples). Since we are working with a multiclass classifier, we’ll use the Categorical Cross-Entropy loss:
 
-$$
-L = -\sum_{k=0}^{c} (y_k \cdot log( \hat{y}_k ))
-$$
-
-$c$ is the number of classes we are predicting in our model. To get gradients for our weights in the final layer, we must use the chain rule:
-
-$$
-\frac{\partial L}{\partial W^{[L]}} = \frac{\partial L}{\partial A^{[L]}} \frac{\partial A^{[L]}}{\partial Z^{[L]}} \frac{\partial Z^{[L]}}{\partial W^{[L]}}
-$$
-
-The $[L]$ is refering to which layer we are currently talking about, with L being the last layer.
-
-## Softmax Derivative
-
-We’ll begin with the derivation of $\frac{\partial A^{[L]}}{\partial Z^{[L]}}$. Let $a_i$ denote the activation value at neuron $i$, and let $z_j$ denote the pre-activation value at neuron $j$.
-
-$$
-\frac{\partial a_i}{\partial z_j} = \frac{\partial}{\partial z_j}(\frac{e^{z_i}}{\sum_{k=0}^{c} e^{z_k}})
-$$
-
-To work this out, we’ll apply the quotient rule. Define $f(x) = e^{z_i}$ and $g(x) = \sum_{k=0}^{c} e^{z_k}$. Differentiating each with respect to $z_j$ gives:
-
-$$
-\frac{\partial}{\partial z_j} (f(x)) = \begin{cases}
-  e^{z_i} &\text{if } i = j \\
-  0 &\text{if } i \neq j
-\end{cases}
-$$
-
-$$
-g(x) = e^{z_0} + e^{z_1} + \cdots + e^{z_j} + \cdots + e^{z_c} \\
-
-\frac{\partial}{\partial z_j} (g(x)) = e^{z_j}
-$$
-
-A quick reminder on the quotient rule:
 
 $$
 h'(x) = \frac{f'(x)g(x) - f(x)g'(x)}{(g(x))^2}
@@ -198,14 +162,24 @@ $$
 
 For $i = j$, we get:
 
+
 $$
-\begin{darray}{rcl}
-\frac{\partial a_i}{\partial z_j} &=& \frac{e^{z_i}g(x) - e^{z_i}e^{z_j}}{(g(x))^2} \\[10pt]
-                                  &=& a_i - \frac{e^{z_i}}{g(x)} \cdot \frac{e^{z_j}}{g(x)} \\[10pt]
-                                  &=& a_i - a_i a_j \\[5pt]
-                                  &=& a_i \cdot (1 - a_j)
-\end{darray}
+\begin{aligned}
+\frac{\partial a_i}{\partial z_j}
+  &= \frac{e^{z_i}g(x) - e^{z_i}e^{z_j}}{(g(x))^2} \\[10pt]
+  &= a_i - a_i a_j \\[5pt]
+  &= a_i (1 - a_j)
+\end{aligned}
 $$
+
+$$
+\begin{aligned}
+\frac{\partial a_i}{\partial z_j}
+  &= \frac{0 - e^{z_i}e^{z_j}}{(g(x))^2} \\[10pt]
+  &= -a_i a_j
+\end{aligned}
+$$
+
 
 For $i \neq j$, we get:
 
@@ -225,7 +199,7 @@ I've pasted the loss function over again for convience:
 
 $$
 L = -\sum_{k=0}^{c} (y_k \cdot log( \hat{y}_k ))
-
+$$
 
 Now let’s move into the calculus. Notice that $\hat{y}_k = a_k$, since the activation layer directly feeds into the loss function. As a quick note, all logarithms shown below are natural logs.
 
