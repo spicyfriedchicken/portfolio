@@ -13,10 +13,10 @@ const AchievementItem: React.FC<AchievementItemProps> = ({
   return (
     <div
       className={clsx(
-        "p-6 border-b text-xs border-grey2 border-l border-r",
+        "p-6 text-xs  ",
         isCompleted
-          ? "bg-grey2 text-background border-background"
-          : "text-grey",
+          ? "bg-grey2 border text-background border-l-grey2 border-r-grey2 border-b-background"
+          : "text-grey border border-l-grey2 border-r-grey border-b-0 first:border-t-0 last:border-b",
       )}
     >
       <div className="flex flex-row items-start gap-4">

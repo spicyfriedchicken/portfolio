@@ -103,9 +103,9 @@ export const AchievementList: AchievementItem[] = [
     title: "Publish a Blog Series on CUDA & Neural Networks",
     description:
       "Author a blog series covering the math, implementation, and optimization of a CUDA-based neural network from scratch.",
-    imageUrl: "/cuda.svg",
+    imageUrl: "/CUDA.svg",
     date: "Achieved: 09/12/25",
-    isCompleted: true,
+    isCompleted: false,
   },
   {
     title: "Complete a Masters at New York University",
