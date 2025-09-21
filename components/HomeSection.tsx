@@ -366,7 +366,7 @@ const HomeSection = () => {
         </div>
 
         {/* Experience Section */}
-        {/*<div className="border-l border-r">
+        <div className="border-l border-r">
           <h3 className="text-xl font-mono my-3 text-center font-bold bg-grey2 text-background">
             Experience
           </h3>
@@ -386,7 +386,7 @@ const HomeSection = () => {
             />
           ))}
           <hr></hr>
-        </div>*/}
+        </div>
         {/* Research Section */}
         <div className="border-l border-r">
           <h3 className="text-xl font-mono my-3 text-center bg-grey2 text-background font-bold">
