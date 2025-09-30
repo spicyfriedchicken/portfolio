@@ -69,9 +69,6 @@ const Nav = () => {
           <NavLink href="/blogs" number="03">
             Blogs
           </NavLink>
-          <NavLink href="/achievements" number="04">
-            Achievements
-          </NavLink>
         </div>
         {/*<Link
           href="mailto:oja227@nyu.edu"
